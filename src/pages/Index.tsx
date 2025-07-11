@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { ArrowRight, ArrowLeft, Target, BookOpen, Lightbulb, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -26,57 +25,52 @@ interface Recommendation {
 const questions: Question[] = [
   {
     id: 1,
-    question: "What is your primary learning goal?",
+    question: "Who are your learners?",
     options: [
-      "To quickly gain a specific skill",
-      "To solve a task instantly", 
-      "To understand a full concept deeply",
-      "To reinforce existing knowledge",
-      "I'm not sure yet"
+      "Entry-level employees",
+      "Experienced professionals", 
+      "Managers/Leaders",
+      "Mixed audience"
     ]
   },
   {
     id: 2,
-    question: "What's your preferred learning style?",
+    question: "How complex is the subject matter?",
     options: [
-      "Visual (diagrams, charts, videos)",
-      "Reading/Writing (text, notes, articles)",
-      "Hands-on practice and experimentation",
-      "Audio (podcasts, discussions)",
-      "Mixed approach"
+      "Simple",
+      "Moderate",
+      "Complex",
+      "Technical"
     ]
   },
   {
     id: 3,
-    question: "How urgent is your learning need?",
+    question: "What is your timeline for delivery?",
     options: [
-      "Immediate - I need it right now",
-      "Within a few days",
-      "Within a few weeks",
-      "Long-term learning goal",
-      "No specific timeline"
+      "Urgent",
+      "Short",
+      "Medium",
+      "Long"
     ]
   },
   {
     id: 4,
-    question: "How much time can you dedicate to learning?",
+    question: "What level of interactivity do you need?",
     options: [
-      "5-10 minutes at a time",
-      "30 minutes to 1 hour",
-      "2-3 hours per session",
-      "Full day workshops",
-      "It varies depending on the topic"
+      "Low",
+      "Medium",
+      "High",
+      "Immersive"
     ]
   },
   {
     id: 5,
-    question: "How do you prefer to receive learning content?",
+    question: "What is the scale of your training need?",
     options: [
-      "Mobile-friendly, bite-sized chunks",
-      "Structured online courses",
-      "In-person training sessions",
-      "Quick reference materials",
-      "Interactive workshops"
+      "Small",
+      "Medium",
+      "Large",
+      "Enterprise-wide"
     ]
   }
 ];
@@ -116,65 +110,127 @@ const Index = () => {
   };
 
   const generateRecommendations = () => {
-    // Simple recommendation logic based on answers
     const answers = Object.values(userAnswers);
     const recs: Recommendation[] = [];
 
-    // Logic for microlearning
-    if (answers.includes(0) || answers.includes(4)) {
+    // Logic for Rise 360 - good for entry-level, simple content, urgent timeline
+    if (answers[0] === 0 && answers[1] === 0 && answers[2] === 0) {
       recs.push({
-        name: "Microlearning",
-        icon: "🧠",
-        description: "Short, focused learning sessions that fit into your busy schedule",
+        name: "Rise 360",
+        icon: "🚀",
+        description: "Fast development, responsive design, and scalable e-learning solution",
         pros: [
-          "Quick and efficient learning",
-          "Easy to fit into busy schedules",
-          "High retention rates",
-          "Mobile-friendly format"
+          "Fast development time",
+          "Responsive design for all devices",
+          "Scalable across organization",
+          "Cloud-based collaboration"
         ],
         cons: [
-          "May lack depth for complex topics",
-          "Requires self-discipline"
+          "Limited interactivity options",
+          "Less customization flexibility"
         ],
         isPrimary: true
       });
     }
 
-    // Logic for job aids
-    if (answers.includes(1) || answers.includes(3)) {
+    // Logic for Articulate Storyline - high interactivity, complex content
+    if (answers[3] >= 2 || answers[1] >= 2) {
       recs.push({
-        name: "Job Aid",
-        icon: "📄",
-        description: "Quick reference materials for immediate task completion",
+        name: "Articulate Storyline",
+        icon: "🎯",
+        description: "Highly customizable authoring tool with advanced interactions and simulations",
         pros: [
-          "Instant access to information",
-          "Perfect for task-specific help",
-          "No lengthy training required",
-          "Cost-effective solution"
+          "Highly customizable interface",
+          "Advanced branching scenarios",
+          "Rich simulations and assessments",
+          "Professional-grade output"
         ],
         cons: [
-          "Limited to specific tasks",
-          "Doesn't build deep understanding"
+          "Steep learning curve",
+          "Time-intensive development",
+          "Higher cost investment"
         ],
         isPrimary: recs.length === 0
       });
     }
 
-    // Default recommendation if none match
-    if (recs.length === 0) {
+    // Logic for In-Person Workshop - managers/leaders, high interactivity
+    if (answers[0] === 2 || answers[3] >= 2) {
       recs.push({
-        name: "Blended Learning",
-        icon: "🎯",
-        description: "A combination of different learning methods tailored to your needs",
+        name: "In-Person Workshop",
+        icon: "👥",
+        description: "Face-to-face training with high engagement and hands-on practice",
         pros: [
-          "Flexible and adaptable",
-          "Covers multiple learning styles",
-          "Comprehensive approach",
-          "Scalable solution"
+          "High engagement and interaction",
+          "Hands-on practice opportunities",
+          "Building relationships and networking",
+          "Immediate feedback and support"
         ],
         cons: [
-          "May require more time investment",
-          "Can be complex to implement"
+          "Higher cost per participant",
+          "Complex logistics coordination",
+          "Limited scalability"
+        ],
+        isPrimary: recs.length === 0
+      });
+    }
+
+    // Logic for Virtual Instructor-Led Training - mixed audience, medium scale
+    if (answers[0] === 3 || answers[4] >= 1) {
+      recs.push({
+        name: "Virtual Instructor-Led Training",
+        icon: "💻",
+        description: "Real-time online training with instructor guidance and collaboration",
+        pros: [
+          "Real-time interaction with instructor",
+          "Collaborative learning environment",
+          "No travel costs required",
+          "Flexible scheduling options"
+        ],
+        cons: [
+          "Scheduling coordination challenges",
+          "Requires technical skills",
+          "Technology dependence"
+        ],
+        isPrimary: recs.length === 0
+      });
+    }
+
+    // Logic for Instructional Video - simple content, low interactivity
+    if (answers[1] === 0 && answers[3] === 0) {
+      recs.push({
+        name: "Instructional Video",
+        icon: "🎬",
+        description: "Engaging video content perfect for demonstrations and visual learning",
+        pros: [
+          "Highly engaging visual format",
+          "Reusable across multiple sessions",
+          "Perfect for demonstrations",
+          "Easy to distribute and access"
+        ],
+        cons: [
+          "Low interaction capability",
+          "Expensive to revise or update"
+        ],
+        isPrimary: recs.length === 0
+      });
+    }
+
+    // Default recommendation if no specific matches
+    if (recs.length === 0) {
+      recs.push({
+        name: "Rise 360",
+        icon: "🚀",
+        description: "Fast development, responsive design, and scalable e-learning solution",
+        pros: [
+          "Fast development time",
+          "Responsive design for all devices",
+          "Scalable across organization",
+          "Cloud-based collaboration"
+        ],
+        cons: [
+          "Limited interactivity options",
+          "Less customization flexibility"
         ],
         isPrimary: true
       });
