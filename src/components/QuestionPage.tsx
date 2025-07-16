@@ -82,7 +82,12 @@ export const QuestionPage = ({
               onClick={onBack}
               disabled={currentQuestion === 0}
               variant="outline"
-              className="border-[#00dc82] text-white hover:bg-[#00dc82]/10 disabled:opacity-50 disabled:cursor-not-allowed"
+              className={`
+      bg-black text-white border border-[#00dc82] 
+      hover:bg-[#00dc82] hover:text-white 
+      disabled:opacity-50 disabled:cursor-not-allowed
+      transition-all duration-200 rounded-lg px-6 py-2
+    `}
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back

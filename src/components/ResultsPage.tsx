@@ -13,7 +13,11 @@ export const ResultsPage = ({ recommendations, onStartOver }: ResultsPageProps) 
     <div className="min-h-screen bg-black text-white p-4">
       <div className="max-w-4xl mx-auto py-8">
         <div className="text-center mb-12">
-          <Target className="w-16 h-16 text-[#00dc82] mx-auto mb-4" />
+         <img 
+    src="/Logo_Maple.png"
+    alt="Logo" 
+    className="w-fill h-20 mx-auto mb-4" 
+  />
           <h1 className="text-4xl font-bold mb-4">Your Recommended Solutions</h1>
           <p className="text-gray-300 text-lg">Based on your responses, here are the best learning solutions for you:</p>
         </div>
@@ -76,9 +80,15 @@ export const ResultsPage = ({ recommendations, onStartOver }: ResultsPageProps) 
             <p className="text-gray-300 mb-4">
               💬 Need more guidance? Contact Maple Learnings for personalized consultation.
             </p>
-            <Button className="bg-[#00dc82] hover:bg-[#00dc82]/90 text-white">
-              Contact Us
-            </Button>
+            <Button
+  asChild
+  className="bg-[#00dc82] hover:bg-[#00dc82]/90 text-white"
+>
+  <a href="https://www.maplelearningsolutions.com/contact" target="_blank" rel="noopener noreferrer">
+    Contact Us
+  </a>
+</Button>
+
           </Card>
 
           <div>

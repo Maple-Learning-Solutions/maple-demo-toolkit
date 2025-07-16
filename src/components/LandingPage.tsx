@@ -11,14 +11,18 @@ export const LandingPage = ({ onStart }: LandingPageProps) => {
       {/* Navbar */}
       <nav className="flex justify-between items-center p-4 border-b border-gray-800">
         <div className="flex items-center">
-          <div className="text-xl font-bold text-[#00dc82]">L&D Solution Finder</div>
+         <img src="/Logo_Maple.png" alt="Maple Logo" className="h-10 w-auto" />
         </div>
         <Button 
-          variant="outline" 
-          className="border-[#00dc82] text-white hover:bg-[#00dc82]/10"
-        >
-          Back to Website
-        </Button>
+  variant="outline"
+  asChild
+  className="bg-black text-white border border-[#00dc82] hover:bg-[#00dc82] hover:text-white transition-all duration-200 rounded-lg px-6 py-2"
+>
+  <a href="https://www.maplelearningsolutions.com/" target="_blank" rel="noopener noreferrer">
+    Back to Home
+  </a>
+</Button>
+
       </nav>
 
       {/* Main Content */}
