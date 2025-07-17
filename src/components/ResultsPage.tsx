@@ -1,7 +1,9 @@
-import { Target, RefreshCw } from 'lucide-react';
+import { RefreshCw, X, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Recommendation } from '@/types/questionnaire';
+import { useState } from 'react';
 
 interface ResultsPageProps {
   recommendations: Recommendation[];
@@ -9,6 +11,8 @@ interface ResultsPageProps {
 }
 
 export const ResultsPage = ({ recommendations, onStartOver }: ResultsPageProps) => {
+  const [selectedRecommendation, setSelectedRecommendation] = useState<Recommendation | null>(null);
+
   return (
     <div className="min-h-screen bg-black text-white p-4">
       <div className="max-w-4xl mx-auto py-8">
@@ -70,6 +74,51 @@ export const ResultsPage = ({ recommendations, onStartOver }: ResultsPageProps) 
                     ))}
                   </ul>
                 </div>
+              </div>
+
+              <div className="mt-6 pt-6 border-t border-gray-700">
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button
+                      onClick={() => setSelectedRecommendation(rec)}
+                      variant="outline"
+                      className="bg-gray-800 text-[#00dc82] border-[#00dc82] hover:bg-[#00dc82] hover:text-black transition-all duration-200"
+                    >
+                      <Info className="w-4 h-4 mr-2" />
+                      Read More
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="bg-gray-900 border-gray-700 text-white max-w-2xl">
+                    <DialogHeader>
+                      <DialogTitle className="flex items-center gap-3 text-2xl">
+                        <span className="text-3xl">{rec.icon}</span>
+                        {rec.name}
+                      </DialogTitle>
+                    </DialogHeader>
+                    <div className="space-y-6 mt-6">
+                      <div>
+                        <h4 className="font-semibold text-[#00dc82] mb-2">What it offers:</h4>
+                        <p className="text-gray-300 leading-relaxed">
+                          {rec.detailedDescription}
+                        </p>
+                      </div>
+                      
+                      <div>
+                        <h4 className="font-semibold text-[#00dc82] mb-2">Ideal use case:</h4>
+                        <p className="text-gray-300 leading-relaxed">
+                          {rec.idealUseCase}
+                        </p>
+                      </div>
+                      
+                      <div>
+                        <h4 className="font-semibold text-[#00dc82] mb-2">Additional insights:</h4>
+                        <p className="text-gray-300 leading-relaxed">
+                          {rec.additionalInsights}
+                        </p>
+                      </div>
+                    </div>
+                  </DialogContent>
+                </Dialog>
               </div>
             </Card>
           ))}
