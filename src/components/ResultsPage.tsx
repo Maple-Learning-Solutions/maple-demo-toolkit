@@ -1,9 +1,8 @@
-import { RefreshCw, X, Info } from 'lucide-react';
+import { RefreshCw, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Recommendation } from '@/types/questionnaire';
-import { useState } from 'react';
 
 interface ResultsPageProps {
   recommendations: Recommendation[];
@@ -11,8 +10,6 @@ interface ResultsPageProps {
 }
 
 export const ResultsPage = ({ recommendations, onStartOver }: ResultsPageProps) => {
-  const [selectedRecommendation, setSelectedRecommendation] = useState<Recommendation | null>(null);
-
   return (
     <div className="min-h-screen bg-black text-white p-4">
       <div className="max-w-4xl mx-auto py-8">
@@ -80,7 +77,6 @@ export const ResultsPage = ({ recommendations, onStartOver }: ResultsPageProps) 
                 <Dialog>
                   <DialogTrigger asChild>
                     <Button
-                      onClick={() => setSelectedRecommendation(rec)}
                       variant="outline"
                       className="bg-gray-800 text-[#00dc82] border-[#00dc82] hover:bg-[#00dc82] hover:text-black transition-all duration-200"
                     >
