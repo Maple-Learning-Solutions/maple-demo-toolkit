@@ -81,7 +81,7 @@ export const ResultsPage = ({ recommendations, onStartOver }: ResultsPageProps) 
                       className="bg-gray-800 text-[#00dc82] border-[#00dc82] hover:bg-[#00dc82] hover:text-black transition-all duration-200"
                     >
                       <Info className="w-4 h-4 mr-2" />
-                      Read More
+                      Free Demo
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="bg-gray-900 border-gray-700 text-white max-w-2xl">
