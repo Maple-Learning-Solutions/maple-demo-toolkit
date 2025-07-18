@@ -1,6 +1,7 @@
-import { RefreshCw, Info } from 'lucide-react';
+import { RefreshCw, Info, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Recommendation } from '@/types/questionnaire';
 
 interface ResultsPageProps {
@@ -73,27 +74,49 @@ export const ResultsPage = ({ recommendations, onStartOver }: ResultsPageProps) 
               </div>
 
               <div className="mt-6 pt-6 border-t border-gray-700">
-                <Button
-                  variant="outline"
-                  className="bg-gray-800 text-[#00dc82] border-[#00dc82] hover:bg-[#00dc82] hover:text-black transition-all duration-200"
-                  onClick={() => {
-                    const demoFiles = {
-                      "Rise 360": "https://www.maplelearningsolutions.com/demos/rise360-sample-course.pdf",
-                      "Articulate Storyline": "https://www.maplelearningsolutions.com/demos/storyline-interactive-demo.pdf",
-                      "In-Person Workshop": "https://www.maplelearningsolutions.com/demos/workshop-facilitation-guide.pdf",
-                      "Virtual Instructor-Led Training": "https://www.maplelearningsolutions.com/demos/vilt-session-outline.pdf",
-                      "Instructional Video": "https://www.maplelearningsolutions.com/demos/video-production-samples.pdf"
-                    };
-                    
-                    const demoFile = demoFiles[rec.name as keyof typeof demoFiles];
-                    if (demoFile) {
-                      window.open(demoFile, '_blank');
-                    }
-                  }}
-                >
-                  <Info className="w-4 h-4 mr-2" />
-                  Free Demo
-                </Button>
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button
+                      variant="outline"
+                      className="bg-gray-800 text-[#00dc82] border-[#00dc82] hover:bg-[#00dc82] hover:text-black transition-all duration-200"
+                    >
+                      <Info className="w-4 h-4 mr-2" />
+                      Free Demo
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="bg-gray-900 border-gray-700 text-white max-w-6xl max-h-[90vh] p-0">
+                    <DialogHeader className="p-6 pb-0">
+                      <DialogTitle className="flex items-center gap-3 text-2xl">
+                        <span className="text-3xl">{rec.icon}</span>
+                        {rec.name} - Sample Work
+                      </DialogTitle>
+                    </DialogHeader>
+                    <div className="p-6 pt-4">
+                      <div className="w-full h-[70vh] rounded-lg overflow-hidden border border-gray-700">
+                        <iframe
+                          src={`https://docs.google.com/gview?url=${encodeURIComponent(
+                            (() => {
+                              const demoFiles: Record<string, string> = {
+                                "Rise 360": "https://www.maplelearningsolutions.com/demos/rise360-sample-course.pdf",
+                                "Articulate Storyline": "https://www.maplelearningsolutions.com/demos/storyline-interactive-demo.pdf",
+                                "In-Person Workshop": "https://www.maplelearningsolutions.com/demos/workshop-facilitation-guide.pdf",
+                                "Virtual Instructor-Led Training": "https://www.maplelearningsolutions.com/demos/vilt-session-outline.pdf",
+                                "Instructional Video": "https://www.maplelearningsolutions.com/demos/video-production-samples.pdf"
+                              };
+                              return demoFiles[rec.name] || "";
+                            })()
+                          )}&embedded=true`}
+                          className="w-full h-full"
+                          frameBorder="0"
+                          title={`${rec.name} Demo Preview`}
+                        />
+                      </div>
+                      <p className="text-gray-400 text-sm mt-4 text-center">
+                        Preview of sample work for {rec.name}. This document is view-only.
+                      </p>
+                    </div>
+                  </DialogContent>
+                </Dialog>
               </div>
             </Card>
           ))}
