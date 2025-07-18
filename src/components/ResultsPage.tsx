@@ -1,7 +1,6 @@
 import { RefreshCw, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Recommendation } from '@/types/questionnaire';
 
 interface ResultsPageProps {
@@ -74,47 +73,27 @@ export const ResultsPage = ({ recommendations, onStartOver }: ResultsPageProps) 
               </div>
 
               <div className="mt-6 pt-6 border-t border-gray-700">
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <Button
-                      variant="outline"
-                      className="bg-gray-800 text-[#00dc82] border-[#00dc82] hover:bg-[#00dc82] hover:text-black transition-all duration-200"
-                    >
-                      <Info className="w-4 h-4 mr-2" />
-                      Free Demo
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent className="bg-gray-900 border-gray-700 text-white max-w-2xl">
-                    <DialogHeader>
-                      <DialogTitle className="flex items-center gap-3 text-2xl">
-                        <span className="text-3xl">{rec.icon}</span>
-                        {rec.name}
-                      </DialogTitle>
-                    </DialogHeader>
-                    <div className="space-y-6 mt-6">
-                      <div>
-                        <h4 className="font-semibold text-[#00dc82] mb-2">What it offers:</h4>
-                        <p className="text-gray-300 leading-relaxed">
-                          {rec.detailedDescription}
-                        </p>
-                      </div>
-                      
-                      <div>
-                        <h4 className="font-semibold text-[#00dc82] mb-2">Ideal use case:</h4>
-                        <p className="text-gray-300 leading-relaxed">
-                          {rec.idealUseCase}
-                        </p>
-                      </div>
-                      
-                      <div>
-                        <h4 className="font-semibold text-[#00dc82] mb-2">Additional insights:</h4>
-                        <p className="text-gray-300 leading-relaxed">
-                          {rec.additionalInsights}
-                        </p>
-                      </div>
-                    </div>
-                  </DialogContent>
-                </Dialog>
+                <Button
+                  variant="outline"
+                  className="bg-gray-800 text-[#00dc82] border-[#00dc82] hover:bg-[#00dc82] hover:text-black transition-all duration-200"
+                  onClick={() => {
+                    const demoFiles = {
+                      "Rise 360": "https://www.maplelearningsolutions.com/demos/rise360-sample-course.pdf",
+                      "Articulate Storyline": "https://www.maplelearningsolutions.com/demos/storyline-interactive-demo.pdf",
+                      "In-Person Workshop": "https://www.maplelearningsolutions.com/demos/workshop-facilitation-guide.pdf",
+                      "Virtual Instructor-Led Training": "https://www.maplelearningsolutions.com/demos/vilt-session-outline.pdf",
+                      "Instructional Video": "https://www.maplelearningsolutions.com/demos/video-production-samples.pdf"
+                    };
+                    
+                    const demoFile = demoFiles[rec.name as keyof typeof demoFiles];
+                    if (demoFile) {
+                      window.open(demoFile, '_blank');
+                    }
+                  }}
+                >
+                  <Info className="w-4 h-4 mr-2" />
+                  Free Demo
+                </Button>
               </div>
             </Card>
           ))}
