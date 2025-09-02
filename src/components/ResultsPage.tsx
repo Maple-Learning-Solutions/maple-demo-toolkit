@@ -1,8 +1,8 @@
-import { RefreshCw, X } from 'lucide-react';
+import { RefreshCw, Info, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Recommendation } from '@/types/questionnaire';
-import { useState } from 'react';
 
 interface ResultsPageProps {
   recommendations: Recommendation[];
@@ -10,17 +10,6 @@ interface ResultsPageProps {
 }
 
 export const ResultsPage = ({ recommendations, onStartOver }: ResultsPageProps) => {
-  const [activeDemo, setActiveDemo] = useState<string | null>(null);
-
-  const demoLinks = {
-    "Rise 360": "https://mapledemo.s3.eu-north-1.amazonaws.com/Understanding+Corruption/story.html",
-    "In-Person Workshop": "https://mapledemo.s3.eu-north-1.amazonaws.com/Anti-Money+Laundering/story.html", 
-    "Virtual Instructor-Led Training": "https://mapledemo.s3.eu-north-1.amazonaws.com/Solution+Innovation+Program/story.html",
-    "Instructional Video": "https://mapledemo.s3.eu-north-1.amazonaws.com/Lending+Overview/story.html"
-  };
-
-  const closeOverlay = () => setActiveDemo(null);
-
   return (
     <div className="min-h-screen bg-black text-white p-4">
       <div className="max-w-4xl mx-auto py-8">
@@ -85,22 +74,49 @@ export const ResultsPage = ({ recommendations, onStartOver }: ResultsPageProps) 
               </div>
 
               <div className="mt-6 pt-6 border-t border-gray-700">
-                <div className="space-y-3">
-                  <p className="text-gray-300 text-sm font-medium mb-4">Interactive Training Demos:</p>
-                  <div className="grid grid-cols-2 gap-3">
-                    {Object.entries(demoLinks).map(([title, link]) => (
-                      <Button
-                        key={title}
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setActiveDemo(title)}
-                        className="bg-gray-800 text-[#00dc82] border-[#00dc82] hover:bg-[#00dc82] hover:text-black transition-all duration-200 text-xs"
-                      >
-                        {title}
-                      </Button>
-                    ))}
-                  </div>
-                </div>
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button
+                      variant="outline"
+                      className="bg-gray-800 text-[#00dc82] border-[#00dc82] hover:bg-[#00dc82] hover:text-black transition-all duration-200"
+                    >
+                      <Info className="w-4 h-4 mr-2" />
+                      Free Demo
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="bg-gray-900 border-gray-700 text-white max-w-6xl max-h-[90vh] p-0">
+                    <DialogHeader className="p-6 pb-0">
+                      <DialogTitle className="flex items-center gap-3 text-2xl">
+                        <span className="text-3xl">{rec.icon}</span>
+                        {rec.name} - Sample Work
+                      </DialogTitle>
+                    </DialogHeader>
+                    <div className="p-6 pt-4">
+                      <div className="w-full h-[70vh] rounded-lg overflow-hidden border border-gray-700">
+                        <iframe
+                          src={`https://docs.google.com/gview?url=${encodeURIComponent(
+                            (() => {
+                              const demoFiles: Record<string, string> = {
+                                "Rise 360": "https://www.maplelearningsolutions.com/demos/rise360-sample-course.pdf",
+                                "Articulate Storyline": "https://www.maplelearningsolutions.com/demos/storyline-interactive-demo.pdf",
+                                "In-Person Workshop": "https://www.maplelearningsolutions.com/demos/workshop-facilitation-guide.pdf",
+                                "Virtual Instructor-Led Training": "https://www.maplelearningsolutions.com/demos/vilt-session-outline.pdf",
+                                "Instructional Video": "https://www.maplelearningsolutions.com/demos/video-production-samples.pdf"
+                              };
+                              return demoFiles[rec.name] || "";
+                            })()
+                          )}&embedded=true`}
+                          className="w-full h-full"
+                          frameBorder="0"
+                          title={`${rec.name} Demo Preview`}
+                        />
+                      </div>
+                      <p className="text-gray-400 text-sm mt-4 text-center">
+                        Preview of sample work for {rec.name}. This document is view-only.
+                      </p>
+                    </div>
+                  </DialogContent>
+                </Dialog>
               </div>
             </Card>
           ))}
@@ -134,38 +150,6 @@ export const ResultsPage = ({ recommendations, onStartOver }: ResultsPageProps) 
           </div>
         </div>
       </div>
-
-      {/* Full-screen overlay */}
-      {activeDemo && (
-        <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-          <div className="relative w-full max-w-7xl h-full max-h-[95vh] bg-gray-900 rounded-lg overflow-hidden">
-            {/* Close button */}
-            <Button
-              onClick={closeOverlay}
-              variant="ghost"
-              size="icon"
-              className="absolute top-4 right-4 z-10 bg-gray-800/80 hover:bg-gray-700 text-white"
-            >
-              <X className="w-5 h-5" />
-            </Button>
-            
-            {/* Header */}
-            <div className="bg-gray-800 p-4 border-b border-gray-700">
-              <h3 className="text-xl font-semibold text-white">{activeDemo} - Live Demo</h3>
-            </div>
-            
-            {/* Iframe container */}
-            <div className="w-full h-[calc(100%-64px)]">
-              <iframe
-                src={demoLinks[activeDemo as keyof typeof demoLinks]}
-                className="w-full h-full border-0"
-                title={`${activeDemo} Interactive Demo`}
-                allowFullScreen
-              />
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
