@@ -94,21 +94,19 @@ export const ResultsPage = ({ recommendations, onStartOver }: ResultsPageProps) 
                     <div className="p-6 pt-4">
                       <div className="w-full h-[70vh] rounded-lg overflow-hidden border border-gray-700">
                         <iframe
-                          src={`https://docs.google.com/gview?url=${encodeURIComponent(
-                            (() => {
-                              const demoFiles: Record<string, string> = {
-                                "Rise 360": "https://www.maplelearningsolutions.com/demos/rise360-sample-course.pdf",
-                                "Articulate Storyline": "https://www.maplelearningsolutions.com/demos/storyline-interactive-demo.pdf",
-                                "In-Person Workshop": "https://www.maplelearningsolutions.com/demos/workshop-facilitation-guide.pdf",
-                                "Virtual Instructor-Led Training": "https://www.maplelearningsolutions.com/demos/vilt-session-outline.pdf",
-                                "Instructional Video": "https://www.maplelearningsolutions.com/demos/video-production-samples.pdf"
-                              };
-                              return demoFiles[rec.name] || "";
-                            })()
-                          )}&embedded=true`}
+                          src={(() => {
+                            const demoLinks: Record<string, string> = {
+                              "Rise 360": "https://mapledemo.s3.eu-north-1.amazonaws.com/Understanding+Corruption/story.html",
+                              "In-Person Workshop": "https://mapledemo.s3.eu-north-1.amazonaws.com/Anti-Money+Laundering/story.html",
+                              "Virtual Instructor-Led Training": "https://mapledemo.s3.eu-north-1.amazonaws.com/Solution+Innovation+Program/story.html",
+                              "Instructional Video": "https://mapledemo.s3.eu-north-1.amazonaws.com/Lending+Overview/story.html"
+                            };
+                            return demoLinks[rec.name] || "";
+                          })()}
                           className="w-full h-full"
                           frameBorder="0"
-                          title={`${rec.name} Demo Preview`}
+                          title={`${rec.name} Interactive Demo`}
+                          allow="fullscreen"
                         />
                       </div>
                       <p className="text-gray-400 text-sm mt-4 text-center">
