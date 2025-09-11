@@ -97,9 +97,11 @@ export const ResultsPage = ({ recommendations, onStartOver }: ResultsPageProps) 
                           src={(() => {
                             const demoLinks: Record<string, string> = {
                               "Rise 360": "https://mapledemo.s3.eu-north-1.amazonaws.com/Understanding+Corruption/story.html",
-                              "In-Person Workshop": "https://mapledemo.s3.eu-north-1.amazonaws.com/Anti-Money+Laundering/story.html",
-                              "Virtual Instructor-Led Training": "https://mapledemo.s3.eu-north-1.amazonaws.com/Solution+Innovation+Program/story.html",
-                              "Instructional Video": "https://mapledemo.s3.eu-north-1.amazonaws.com/Lending+Overview/story.html"
+                              "Articulate Storyline": "https://mapledemo.s3.eu-north-1.amazonaws.com/Anti-Money+Laundering/story.html",
+                              "In-Person Workshop": "https://mapledemo.s3.eu-north-1.amazonaws.com/Preventing+Suicide+Through+Effective+Postvention/story.html",
+                              "Virtual Instructor-Led Training": "https://mapledemo.s3.eu-north-1.amazonaws.com/11.+TicTacToe/story.html",
+                              "Instructional Video": "https://mapledemo.s3.eu-north-1.amazonaws.com/Solution+Innovation+Program/story.html",
+                              "Rise 360 (Flashcards)": "https://mapledemo.s3.eu-north-1.amazonaws.com/Memory+Flash+Card/story.html"
                             };
                             return demoLinks[rec.name] || "";
                           })()}
