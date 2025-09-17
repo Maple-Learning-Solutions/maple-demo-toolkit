@@ -60,7 +60,7 @@ export const ResultsPage = ({ recommendations, onStartOver }: ResultsPageProps) 
                 <div>
                   <h4 className="font-semibold text-red-400 mb-3 flex items-center gap-2">
                     <span className="w-2 h-2 bg-red-400 rounded-full" />
-                    Considerations
+                    Cons
                   </h4>
                   <ul className="space-y-2">
                     {rec.cons.map((con, i) => (
@@ -99,7 +99,8 @@ export const ResultsPage = ({ recommendations, onStartOver }: ResultsPageProps) 
                               "Rise 360": "https://mapledemo.s3.eu-north-1.amazonaws.com/Understanding+Corruption/story.html",
                               "In-Person Workshop": "https://mapledemo.s3.eu-north-1.amazonaws.com/Anti-Money+Laundering/story.html",
                               "Virtual Instructor-Led Training": "https://mapledemo.s3.eu-north-1.amazonaws.com/Solution+Innovation+Program/story.html",
-                              "Instructional Video": "https://mapledemo.s3.eu-north-1.amazonaws.com/Lending+Overview/story.html"
+                              "Instructional Video": "https://mapledemo.s3.eu-north-1.amazonaws.com/Lending+Overview/story.html",
+                              "Articulate Storyline":"https://mapledemo.s3.eu-north-1.amazonaws.com/Memory+Flash+Card/story.html"
                             };
                             return demoLinks[rec.name] || "";
                           })()}
